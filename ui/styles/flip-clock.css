@@ -1,0 +1,507 @@
+/* ==========================================================================
+   CURFEW // MODEL S-01 — Dense Split-Flap Bay & Tactile Hardware Fader
+   ========================================================================== */
+
+.display-cavity {
+  position: relative;
+  background: var(--cavity-bg);
+  border: 1px solid var(--cavity-border);
+  border-radius: 10px;
+  padding: 8px 10px 8px;
+  box-shadow: var(--cavity-shadow);
+  overflow: hidden;
+  transition: box-shadow 260ms ease, border-color 260ms ease;
+}
+
+.cavity-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(240, 78, 28, 0.16), transparent 64%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 320ms ease;
+}
+
+.chassis[data-state="armed"] .cavity-glow {
+  opacity: 1;
+}
+
+.chassis[data-state="critical"] .cavity-glow {
+  background: radial-gradient(ellipse at 50% 0%, rgba(229, 46, 59, 0.28), transparent 66%);
+  opacity: 1;
+}
+
+.cavity-grille {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.013) 0px,
+    rgba(255, 255, 255, 0.013) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+}
+
+.cavity-glass {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    122deg,
+    rgba(255, 255, 255, 0.048) 0%,
+    rgba(255, 255, 255, 0.012) 24%,
+    transparent 44%,
+    rgba(0, 0, 0, 0.22) 100%
+  );
+  pointer-events: none;
+  z-index: 16;
+}
+
+.clock-drums {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+/* ==========================================================================
+   Compact Unit Drum Bay (HRS / MIN / SEC)
+   ========================================================================== */
+
+.drum-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 5px 3px;
+  border-radius: 8px;
+  outline: none;
+  background: rgba(0, 0, 0, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.045);
+  cursor: ns-resize;
+  transition: border-color 150ms ease, background 150ms ease, box-shadow 150ms ease;
+}
+
+.drum-group:hover,
+.drum-group:focus-visible,
+.drum-group.is-editing,
+.drum-group.is-scrubbing {
+  border-color: rgba(240, 78, 28, 0.52);
+  background: rgba(240, 78, 28, 0.045);
+  box-shadow: inset 0 0 14px rgba(240, 78, 28, 0.09);
+}
+
+.chassis[data-state="armed"] .drum-group,
+.chassis[data-state="critical"] .drum-group {
+  cursor: default;
+}
+
+.chassis[data-state="armed"] .drum-group:hover,
+.chassis[data-state="critical"] .drum-group:hover {
+  border-color: rgba(255, 255, 255, 0.045);
+  background: rgba(0, 0, 0, 0.36);
+  box-shadow: none;
+}
+
+.drum-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 14px;
+}
+
+.unit-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #887f72;
+  transition: color 150ms ease;
+}
+
+.drum-group.is-editing .unit-label,
+.drum-group.is-scrubbing .unit-label {
+  color: var(--accent-bright);
+}
+
+.nudge-arrow {
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: #70685d;
+  font-size: 10px;
+  line-height: 1;
+  padding: 1px 5px;
+  cursor: pointer;
+  border-radius: 3px;
+  opacity: 0.45;
+  transition: opacity 120ms ease, color 120ms ease, background 120ms ease, transform 70ms ease;
+}
+
+.drum-group:hover .nudge-arrow,
+.drum-group:focus-visible .nudge-arrow,
+.nudge-arrow:hover {
+  opacity: 1;
+  color: var(--accent-bright);
+}
+
+.nudge-arrow:hover {
+  background: rgba(240, 78, 28, 0.2);
+}
+
+.nudge-arrow:active {
+  transform: scale(0.86);
+}
+
+.chassis[data-state="armed"] .nudge-arrow,
+.chassis[data-state="critical"] .nudge-arrow {
+  pointer-events: none;
+  opacity: 0.12;
+}
+
+.drum-pair {
+  position: relative;
+  display: flex;
+  gap: 4px;
+}
+
+.drum-pair::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -4px;
+  right: -4px;
+  height: 4px;
+  margin-top: -2px;
+  background: linear-gradient(180deg, #696259 0%, #26231f 55%, #12100e 100%);
+  border-radius: 2px;
+  z-index: 0;
+}
+
+/* ==========================================================================
+   3D Split-Flap Card
+   ========================================================================== */
+
+.flip-digit {
+  --card-w: 71px;
+  --card-h: 120px;
+  position: relative;
+  z-index: 1;
+  width: var(--card-w);
+  height: var(--card-h);
+  border-radius: 7px;
+  background: #0b0a09;
+  perspective: 340px;
+  margin-bottom: 4px;
+  box-shadow:
+    0 2px 0 #1f1d1a,
+    0 3px 0 #080706,
+    0 5px 0 #171513,
+    0 10px 20px rgba(0, 0, 0, 0.84),
+    0 0 0 1px rgba(0, 0, 0, 0.94);
+  will-change: transform;
+}
+
+.flip-digit::before,
+.flip-digit::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 5px;
+  height: 12px;
+  margin-top: -6px;
+  background: linear-gradient(180deg, #988f83 0%, #443f39 55%, #26231f 100%);
+  border: 1px solid #090807;
+  z-index: 12;
+  border-radius: 1.5px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+.flip-digit::before { left: -2px; }
+.flip-digit::after { right: -2px; }
+
+.flap-half {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform;
+}
+
+.flap-glyph {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 200%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 100px;
+  font-weight: 700;
+  line-height: 0.9;
+  padding-top: 4px;
+  font-variant-numeric: tabular-nums;
+  color: var(--flap-text);
+  text-shadow: 0 3px 6px rgba(0, 0, 0, 0.65);
+}
+
+.card-top,
+.flap-top {
+  top: 0;
+  background: var(--flap-top-bg);
+  border-radius: 7px 7px 0 0;
+  border: 1px solid var(--flap-border);
+  border-bottom: 1px solid var(--flap-seam);
+}
+
+.card-top .flap-glyph,
+.flap-top .flap-glyph {
+  top: 0;
+}
+
+.card-bottom,
+.flap-bottom {
+  bottom: 0;
+  background: var(--flap-bot-bg);
+  border-radius: 0 0 7px 7px;
+  border: 1px solid var(--flap-border);
+  border-top: 1px solid rgba(255, 255, 255, 0.055);
+}
+
+.card-bottom .flap-glyph,
+.flap-bottom .flap-glyph {
+  top: -100%;
+}
+
+.card-top { z-index: 1; }
+.card-bottom { z-index: 2; }
+
+.flap-top {
+  z-index: 4;
+  transform-origin: bottom center;
+  transform: rotateX(0deg);
+}
+
+.flap-bottom {
+  z-index: 3;
+  transform-origin: top center;
+  transform: rotateX(90deg);
+}
+
+.flap-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.card-top .flap-shade {
+  background: rgba(0, 0, 0, 0.72);
+}
+
+.card-bottom .flap-shade {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.12));
+}
+
+.flap-top .flap-shade {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.86));
+}
+
+.flap-bottom .flap-shade {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.26), rgba(0, 0, 0, 0.26));
+}
+
+.flip-split-line {
+  position: absolute;
+  top: 50%;
+  left: 3px;
+  right: 3px;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--flap-seam);
+  z-index: 10;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Colon Separator
+   ========================================================================== */
+
+.colon-pillar {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 0 1px;
+  margin-bottom: 14px;
+}
+
+.colon-pip {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3d3933;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.8);
+  transition: background 180ms ease, box-shadow 180ms ease;
+}
+
+.chassis[data-state="armed"] .colon-pip,
+.chassis[data-state="critical"] .colon-pip {
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+.chassis[data-state="armed"] .colon-pip.is-dim {
+  background: #4e2317;
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   Interactive Hardware Vernier Fader Slider
+   ========================================================================== */
+
+.vernier-meter {
+  position: relative;
+  z-index: 18; /* sits above cavity-glass so pointer grabs cleanly */
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vernier-slider {
+  position: relative;
+  flex: 1;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  cursor: ew-resize;
+  outline: none;
+  touch-action: none;
+}
+
+.vernier-track {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  background: #060505;
+  border: 1px solid #2e2924;
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.92);
+}
+
+.vernier-ticks {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 245, 230, 0.16) 0px,
+    rgba(255, 245, 230, 0.16) 1px,
+    transparent 1px,
+    transparent 16px
+  );
+  pointer-events: none;
+}
+
+.vernier-fill {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  left: 1px;
+  right: 1px;
+  transform-origin: left center;
+  transform: scaleX(0.25);
+  border-radius: 2px;
+  background: linear-gradient(90deg, #8a3418 0%, var(--accent) 100%);
+  box-shadow: 0 0 8px rgba(240, 78, 28, 0.35);
+  transition: background 200ms ease, box-shadow 200ms ease;
+}
+
+.chassis[data-state="armed"] .vernier-fill {
+  background: linear-gradient(90deg, #b8320b 0%, var(--accent) 82%, var(--accent-bright) 100%);
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.chassis[data-state="paused"] .vernier-fill {
+  background: linear-gradient(90deg, #9c6205 0%, var(--amber) 100%);
+  box-shadow: 0 0 8px var(--amber-glow);
+}
+
+.chassis[data-state="critical"] .vernier-fill {
+  background: linear-gradient(90deg, #9b1620 0%, var(--danger) 100%);
+  box-shadow: 0 0 14px var(--danger-glow);
+}
+
+/* Machined knurled fader thumb */
+.vernier-thumb {
+  position: absolute;
+  top: 50%;
+  left: 25%;
+  width: 14px;
+  height: 18px;
+  margin-left: -7px;
+  transform: translateY(-50%);
+  border-radius: 3px;
+  background: linear-gradient(180deg, #625c53 0%, #312d28 50%, #201d19 100%);
+  border: 1px solid #827a6f;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 2px 5px rgba(0, 0, 0, 0.85);
+  z-index: 5;
+  pointer-events: none;
+  transition: border-color 140ms ease, box-shadow 140ms ease, transform 80ms ease;
+}
+
+/* Center orange hairline indicator on the fader cap */
+.vernier-thumb::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--accent-bright);
+  box-shadow: 0 0 6px var(--accent-glow);
+}
+
+.vernier-slider:hover .vernier-thumb,
+.vernier-slider:focus-visible .vernier-thumb,
+.vernier-slider.is-dragging .vernier-thumb {
+  border-color: var(--accent-bright);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.vernier-scale-max {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #827a6e;
+  min-width: 32px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 560px) {
+  .flip-digit {
+    --card-w: 52px;
+    --card-h: 90px;
+  }
+
+  .flap-glyph {
+    font-size: 76px;
+  }
+}

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CURFEW // S-01</title>
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/chassis.css" />
+  <link rel="stylesheet" href="styles/flip-clock.css" />
+  <link rel="stylesheet" href="styles/controls.css" />
+  <link rel="stylesheet" href="styles/overlay.css" />
+</head>
+<body>
+  <main class="chassis" id="chassis" data-state="standby">
+    <!-- Top Hardware Bezel / Acoustic Grille / Custom Window Bar -->
+    <header class="bezel-top" data-tauri-drag-region>
+      <div class="brand-block">
+        <div class="speaker-grille" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">CURFEW</span>
+          <span class="brand-badge">S-01</span>
+          <span class="brand-model">PWR CHRONO</span>
+        </div>
+      </div>
+
+      <div class="bezel-controls">
+        <div class="finish-selector" role="group" aria-label="Chassis finish">
+          <button class="finish-btn is-active" data-theme="obsidian" type="button" title="Obsidian Finish">OBS</button>
+          <button class="finish-btn" data-theme="putty" type="button" title="Putty Finish">PTY</button>
+          <button class="finish-btn" data-theme="olive" type="button" title="Olive Finish">OLV</button>
+        </div>
+
+        <button class="hw-switch is-active" id="soundToggle" type="button" title="Toggle Mechanical Flip Audio" aria-label="Toggle sound" aria-pressed="true">
+          <span class="hw-switch-led"></span>
+          <span class="hw-switch-label">SFX</span>
+        </button>
+
+        <div class="win-buttons" aria-label="Window controls">
+          <button class="win-btn" id="btnMinimize" type="button" title="Minimize">&#8211;</button>
+          <button class="win-btn win-btn--close" id="btnClose" type="button" title="Close">&times;</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Status, Centisecond Heartbeat & Target Time Strip -->
+    <section class="telemetry-strip" aria-live="polite">
+      <div class="status-pill">
+        <span class="status-led" id="statusLed"></span>
+        <span class="status-word" id="statusWord">STANDBY</span>
+      </div>
+      <div class="telemetry-right">
+        <div class="subsec-pulse" id="subsecPulse" aria-hidden="true">.00</div>
+        <div class="eta-readout">
+          <span class="eta-label">POWER OFF AT</span>
+          <span class="eta-value" id="etaValue">--:--:--</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dense Recessed Split-Flap Flip Clock Bay + Interactive Fader -->
+    <section class="display-cavity" aria-label="Shutdown countdown timer">
+      <div class="cavity-glow" aria-hidden="true"></div>
+      <div class="cavity-grille" aria-hidden="true"></div>
+      <div class="cavity-glass" aria-hidden="true"></div>
+
+      <div class="clock-drums">
+        <!-- HOURS -->
+        <div class="drum-group" data-unit="hours" tabindex="0" aria-label="Hours, drag, scroll, or type to adjust">
+          <div class="drum-pair">
+            <div class="flip-digit" id="d-h1" data-digit="0"></div>
+            <div class="flip-digit" id="d-h2" data-digit="0"></div>
+          </div>
+          <div class="drum-footer">
+            <button class="nudge-arrow" data-unit="hours" data-delta="-1" type="button" title="Subtract 1 hour">&#9662;</button>
+            <span class="unit-label">HRS</span>
+            <button class="nudge-arrow" data-unit="hours" data-delta="1" type="button" title="Add 1 hour">&#9652;</button>
+          </div>
+        </div>
+
+        <div class="colon-pillar" aria-hidden="true">
+          <span class="colon-pip"></span>
+          <span class="colon-pip"></span>
+        </div>
+
+        <!-- MINUTES -->
+        <div class="drum-group" data-unit="minutes" tabindex="0" aria-label="Minutes, drag, scroll, or type to adjust">
+          <div class="drum-pair">
+            <div class="flip-digit" id="d-m1" data-digit="0"></div>
+            <div class="flip-digit" id="d-m2" data-digit="0"></div>
+          </div>
+          <div class="drum-footer">
+            <button class="nudge-arrow" data-unit="minutes" data-delta="-1" type="button" title="Subtract 1 minute">&#9662;</button>
+            <span class="unit-label">MIN</span>
+            <button class="nudge-arrow" data-unit="minutes" data-delta="1" type="button" title="Add 1 minute">&#9652;</button>
+          </div>
+        </div>
+
+        <div class="colon-pillar" aria-hidden="true">
+          <span class="colon-pip"></span>
+          <span class="colon-pip"></span>
+        </div>
+
+        <!-- SECONDS -->
+        <div class="drum-group" data-unit="seconds" tabindex="0" aria-label="Seconds, drag, scroll, or type to adjust">
+          <div class="drum-pair">
+            <div class="flip-digit" id="d-s1" data-digit="0"></div>
+            <div class="flip-digit" id="d-s2" data-digit="0"></div>
+          </div>
+          <div class="drum-footer">
+            <button class="nudge-arrow" data-unit="seconds" data-delta="-1" type="button" title="Subtract 1 second">&#9662;</button>
+            <span class="unit-label">SEC</span>
+            <button class="nudge-arrow" data-unit="seconds" data-delta="1" type="button" title="Add 1 second">&#9652;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Hardware Vernier Fader Slider -->
+      <div class="vernier-meter">
+        <div
+          class="vernier-slider"
+          id="vernierSlider"
+          role="slider"
+          tabindex="0"
+          aria-label="Drag to set shutdown duration"
+          aria-valuemin="60"
+          aria-valuemax="7200"
+          aria-valuenow="1800"
+        >
+          <div class="vernier-track">
+            <div class="vernier-fill" id="vernierFill"></div>
+            <div class="vernier-ticks"></div>
+          </div>
+          <div class="vernier-thumb" id="vernierThumb"></div>
+        </div>
+        <span class="vernier-scale-max" id="vernierScaleMax" title="Slider maximum scale">2H</span>
+      </div>
+    </section>
+
+    <!-- Symmetrical Trim & Preset Keycap Deck (-10M | Presets | +10M) -->
+    <section class="preset-deck" aria-label="Quick duration presets and 10 minute trim">
+      <button class="keycap keycap--trim-minus" id="btnMinusTen" type="button" title="Subtract 10 minutes">
+        <span>-10M</span>
+      </button>
+      <button class="keycap" data-seconds="300" type="button">
+        <span class="keycap-led"></span>
+        <span>05M</span>
+      </button>
+      <button class="keycap" data-seconds="900" type="button">
+        <span class="keycap-led"></span>
+        <span>15M</span>
+      </button>
+      <button class="keycap is-selected" data-seconds="1800" type="button">
+        <span class="keycap-led"></span>
+        <span>30M</span>
+      </button>
+      <button class="keycap" data-seconds="3600" type="button">
+        <span class="keycap-led"></span>
+        <span>01H</span>
+      </button>
+      <button class="keycap" data-seconds="7200" type="button">
+        <span class="keycap-led"></span>
+        <span>02H</span>
+      </button>
+      <button class="keycap keycap--trim-plus" id="btnPlusTen" type="button" title="Add 10 minutes">
+        <span>+10M</span>
+      </button>
+    </section>
+
+    <!-- Compact Master Action Deck -->
+    <footer class="control-deck">
+      <button class="btn-secondary" id="btnReset" type="button" title="Reset Timer (R)">
+        <span class="btn-icon">&#8634;</span>
+        <span>RESET</span>
+      </button>
+
+      <button class="btn-master" id="btnMaster" type="button">
+        <span class="master-led"></span>
+        <span class="master-label" id="masterLabel">ARM SHUTDOWN</span>
+      </button>
+
+      <button class="btn-abort" id="btnAbort" type="button" disabled title="Abort Armed Countdown (Esc)">
+        <span>ABORT</span>
+      </button>
+    </footer>
+
+    <!-- T-10s Imminent Warning Overlay -->
+    <div class="warning-overlay" id="warningOverlay" hidden>
+      <div class="warning-card">
+        <div class="warning-header">
+          <span class="warning-beacon"></span>
+          <span>IMMINENT POWER OFF</span>
+        </div>
+        <div class="warning-countdown" id="warningCountdown">10</div>
+        <p class="warning-copy" id="warningCopy">Windows shutdown sequence queued. Unsaved work will be closed.</p>
+        <div class="warning-actions">
+          <button class="btn-secondary" id="btnSnooze" type="button">+5 MIN SNOOZE</button>
+          <button class="btn-abort is-live" id="btnOverlayAbort" type="button">ABORT NOW</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script defer src="scripts/bridge.js"></script>
+  <script defer src="scripts/audio.js"></script>
+  <script defer src="scripts/flip-digit.js"></script>
+  <script defer src="scripts/timer-engine.js"></script>
+  <script defer src="scripts/input-handler.js"></script>
+  <script defer src="scripts/main.js"></script>
+</body>
+</html>

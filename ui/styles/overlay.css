@@ -1,0 +1,86 @@
+/* ==========================================================================
+   CURFEW // MODEL S-01 — T-10s Imminent Warning Overlay
+   ========================================================================== */
+
+.warning-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: rgba(11, 10, 9, 0.88);
+  backdrop-filter: blur(7px);
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  animation: overlay-enter 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.warning-overlay[hidden] {
+  display: none;
+}
+
+@keyframes overlay-enter {
+  from { opacity: 0; transform: scale(0.985); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.warning-card {
+  width: 100%;
+  max-width: 396px;
+  background: linear-gradient(180deg, #1d1b18 0%, #151311 100%);
+  border: 1px solid var(--danger);
+  border-radius: 11px;
+  padding: 22px;
+  text-align: center;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 24px 56px rgba(0, 0, 0, 0.85),
+    0 0 32px rgba(225, 45, 57, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.warning-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #ff858d;
+}
+
+.warning-beacon {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--danger);
+  box-shadow: 0 0 12px var(--danger);
+  animation: pulse-led 0.42s ease-in-out infinite;
+}
+
+.warning-countdown {
+  font-size: 68px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: #faf5ec;
+  text-shadow: 0 0 24px rgba(225, 45, 57, 0.35);
+}
+
+.warning-copy {
+  font-size: 12px;
+  color: #ada498;
+  line-height: 1.5;
+}
+
+.warning-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+  margin-top: 4px;
+}

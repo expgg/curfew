@@ -1,0 +1,310 @@
+/* ==========================================================================
+   CURFEW // MODEL S-01 — Compact Toolpack Chassis & Telemetry Strip
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  background: var(--bg-backdrop);
+  transition: background 260ms ease, color 220ms ease;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background-image:
+    radial-gradient(circle at 50% 42%, rgba(240, 78, 28, 0.085), transparent 58%),
+    radial-gradient(var(--backdrop-grid) 1px, transparent 1px);
+  background-size: 100% 100%, 20px 20px;
+}
+
+html.is-native,
+html.is-native body {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+html.is-native body {
+  padding: 18px;
+}
+
+/* ==========================================================================
+   Compact Toolpack Chassis (560px)
+   ========================================================================== */
+
+.chassis {
+  position: relative;
+  width: min(560px, 96vw);
+  background: var(--chassis-bg);
+  border: 1px solid var(--chassis-edge);
+  border-radius: 14px;
+  padding: 11px 14px 12px;
+  box-shadow:
+    inset 0 1px 0 var(--chassis-specular),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.3),
+    var(--chassis-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 240ms ease, box-shadow 320ms ease;
+}
+
+.chassis[data-state="armed"] {
+  border-color: rgba(240, 78, 28, 0.65);
+  box-shadow:
+    inset 0 1px 0 var(--chassis-specular),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.3),
+    0 34px 80px rgba(0, 0, 0, 0.85),
+    0 10px 38px rgba(240, 78, 28, 0.16);
+}
+
+.chassis[data-state="critical"] {
+  border-color: var(--danger);
+  box-shadow:
+    inset 0 1px 0 var(--chassis-specular),
+    0 34px 80px rgba(0, 0, 0, 0.88),
+    0 0 44px rgba(229, 46, 59, 0.24);
+}
+
+/* ==========================================================================
+   Top Hardware Bezel
+   ========================================================================== */
+
+.bezel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid rgba(128, 120, 108, 0.18);
+  cursor: grab;
+}
+
+.bezel-top:active {
+  cursor: grabbing;
+}
+
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.speaker-grille {
+  display: grid;
+  grid-template-columns: repeat(5, 2.5px);
+  grid-template-rows: repeat(3, 2.5px);
+  gap: 2.5px;
+  padding: 1px;
+}
+
+.speaker-grille span {
+  width: 2.5px;
+  height: 2.5px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.56);
+  box-shadow: 0 1px 0 var(--chassis-specular);
+}
+
+.brand-text {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.brand-name {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: var(--text-primary);
+}
+
+.brand-badge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 1.5px 5px;
+  border-radius: 3px;
+  background: var(--accent);
+  color: #fff7f2;
+}
+
+.brand-model {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.bezel-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.win-buttons {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 2px;
+}
+
+.win-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  border: 1px solid rgba(128, 120, 108, 0.24);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease, transform 70ms ease;
+}
+
+.win-btn:hover {
+  background: rgba(128, 120, 108, 0.18);
+  color: var(--text-primary);
+}
+
+.win-btn:active {
+  transform: translateY(1px);
+}
+
+.win-btn--close:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ==========================================================================
+   Telemetry / Status Strip
+   ========================================================================== */
+
+.telemetry-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.11em;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 9px;
+  border-radius: 5px;
+  background: var(--deck-bg);
+  border: 1px solid var(--deck-border);
+  color: var(--text-muted);
+}
+
+.status-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4e4942;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.7);
+  transition: background 180ms ease, box-shadow 180ms ease;
+}
+
+.chassis[data-state="armed"] .status-led {
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+  animation: pulse-led 1.4s ease-in-out infinite;
+}
+
+.chassis[data-state="paused"] .status-led {
+  background: var(--amber);
+  box-shadow: 0 0 8px var(--amber-glow);
+}
+
+.chassis[data-state="critical"] .status-led {
+  background: var(--danger);
+  box-shadow: 0 0 12px var(--danger-glow);
+  animation: pulse-led 0.42s ease-in-out infinite;
+}
+
+.chassis[data-state="armed"] .status-word,
+.chassis[data-state="critical"] .status-word {
+  color: var(--accent-bright);
+  font-weight: 700;
+}
+
+.chassis[data-state="paused"] .status-word {
+  color: var(--amber);
+  font-weight: 700;
+}
+
+@keyframes pulse-led {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.42; transform: scale(0.84); }
+}
+
+.telemetry-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.subsec-pulse {
+  font-size: 10px;
+  color: var(--text-dim);
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: var(--deck-bg);
+  border: 1px solid var(--deck-border);
+  font-variant-numeric: tabular-nums;
+  min-width: 38px;
+  text-align: center;
+}
+
+.chassis[data-state="armed"] .subsec-pulse {
+  color: var(--accent-bright);
+}
+
+.eta-readout {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 9px;
+  border-radius: 5px;
+  background: var(--deck-bg);
+  border: 1px solid var(--deck-border);
+}
+
+.eta-label {
+  color: var(--text-muted);
+  font-size: 9px;
+}
+
+.eta-value {
+  color: var(--text-primary);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 520px) {
+  .brand-model {
+    display: none;
+  }
+}

@@ -1,0 +1,18 @@
+# Rust build outputs (if built without a custom CARGO_TARGET_DIR)
+/target/
+**/*.rs.bk
+
+# Compiled binaries & debug symbols
+*.exe
+*.pdb
+*.d
+
+# WebView2 runtime cache (routed to %LOCALAPPDATA%\Curfew\WebView2 by the app)
+*.WebView2/
+EBWebView/
+
+# OS / Editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/

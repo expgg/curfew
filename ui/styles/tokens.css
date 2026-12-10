@@ -1,0 +1,146 @@
+/* ==========================================================================
+   CURFEW // MODEL S-01 — Design Tokens & Studio Hardware Finishes
+   ========================================================================== */
+
+:root {
+  --font-display: 'Bahnschrift', 'DIN Alternate', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Cascadia Mono', 'JetBrains Mono', 'Consolas', monospace;
+
+  /* Signal & Indicator Palette */
+  --accent: #f04e1c;
+  --accent-bright: #ff7a4d;
+  --accent-deep: #7a1d04;
+  --accent-glow: rgba(240, 78, 28, 0.62);
+  --amber: #f59e0b;
+  --amber-glow: rgba(245, 158, 11, 0.5);
+  --danger: #e52e3b;
+  --danger-glow: rgba(229, 46, 59, 0.68);
+
+  /* Obsidian Finish (Anodized Dark Slate / Bakelite) */
+  --bg-backdrop: #080707;
+  --backdrop-grid: rgba(160, 150, 136, 0.085);
+
+  --chassis-bg:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.009) 0px,
+      rgba(255, 255, 255, 0.009) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(172deg, #272421 0%, #1a1816 54%, #11100e 100%);
+  --chassis-edge: #3d3832;
+  --chassis-specular: rgba(255, 248, 236, 0.1);
+  --chassis-shadow:
+    0 44px 96px rgba(0, 0, 0, 0.86),
+    0 12px 28px rgba(0, 0, 0, 0.62);
+
+  --deck-bg: rgba(0, 0, 0, 0.24);
+  --deck-border: rgba(255, 255, 255, 0.055);
+
+  --cavity-bg: linear-gradient(180deg, #070606 0%, #0f0e0c 100%);
+  --cavity-border: #342f2a;
+  --cavity-shadow:
+    inset 0 14px 32px rgba(0, 0, 0, 0.96),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.03),
+    0 1px 0 rgba(255, 255, 255, 0.07);
+
+  --flap-top-bg: linear-gradient(180deg, #322e29 0%, #22201d 100%);
+  --flap-bot-bg: linear-gradient(180deg, #181614 0%, #272420 100%);
+  --flap-border: #433d37;
+  --flap-seam: #050404;
+  --flap-text: #f7f1e6;
+
+  --text-primary: #efe9de;
+  --text-muted: #938b7f;
+  --text-dim: #635c52;
+
+  --key-bg: linear-gradient(180deg, #302c27 0%, #201d1a 100%);
+  --key-border: #423d37;
+  --key-lip: #0a0908;
+  --key-text: #e6dfd2;
+  --key-hover: #39342e;
+}
+
+/* Putty Finish (1980s Braun / Dieter Rams Warm Cream) */
+html[data-theme="putty"] {
+  --bg-backdrop: #c7bfb0;
+  --backdrop-grid: rgba(58, 51, 41, 0.14);
+
+  --chassis-bg:
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.008) 0px,
+      rgba(0, 0, 0, 0.008) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(172deg, #f4efe4 0%, #e2dccd 58%, #d1c9b8 100%);
+  --chassis-edge: #b7ae9c;
+  --chassis-specular: rgba(255, 255, 255, 0.84);
+  --chassis-shadow:
+    0 36px 76px rgba(42, 36, 26, 0.34),
+    0 10px 22px rgba(42, 36, 26, 0.18);
+
+  --deck-bg: rgba(82, 72, 56, 0.08);
+  --deck-border: rgba(82, 72, 56, 0.16);
+
+  --cavity-bg: linear-gradient(180deg, #131210 0%, #1b1916 100%);
+  --cavity-border: #978e7c;
+  --cavity-shadow:
+    inset 0 14px 32px rgba(0, 0, 0, 0.92),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 1px 0 rgba(255, 255, 255, 0.65);
+
+  --text-primary: #201d19;
+  --text-muted: #686053;
+  --text-dim: #857c6d;
+
+  --key-bg: linear-gradient(180deg, #f8f4eb 0%, #e3dccd 100%);
+  --key-border: #b3aa98;
+  --key-lip: #968d7b;
+  --key-text: #27231e;
+  --key-hover: #fdfaf3;
+}
+
+/* Olive Finish (Tactical Field Chronometer) */
+html[data-theme="olive"] {
+  --bg-backdrop: #0f120f;
+  --backdrop-grid: rgba(162, 173, 145, 0.095);
+
+  --chassis-bg:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.009) 0px,
+      rgba(255, 255, 255, 0.009) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(172deg, #2f362c 0%, #222720 58%, #181c17 100%);
+  --chassis-edge: #454e41;
+  --chassis-specular: rgba(235, 245, 225, 0.09);
+  --chassis-shadow:
+    0 44px 96px rgba(0, 0, 0, 0.82),
+    0 12px 28px rgba(0, 0, 0, 0.56);
+
+  --deck-bg: rgba(0, 0, 0, 0.22);
+  --deck-border: rgba(220, 235, 205, 0.065);
+
+  --cavity-bg: linear-gradient(180deg, #0a0c0a 0%, #111410 100%);
+  --cavity-border: #3d4539;
+
+  --flap-top-bg: linear-gradient(180deg, #2b3128 0%, #20251e 100%);
+  --flap-bot-bg: linear-gradient(180deg, #171b16 0%, #242a22 100%);
+  --flap-border: #40483c;
+  --flap-text: #f0f4e6;
+
+  --text-primary: #e8ede0;
+  --text-muted: #8f9886;
+  --text-dim: #616a5a;
+
+  --key-bg: linear-gradient(180deg, #343b31 0%, #242922 100%);
+  --key-border: #485144;
+  --key-lip: #0d100c;
+  --key-text: #e0e7d5;
+  --key-hover: #3d4539;
+}
