@@ -6,11 +6,27 @@
 
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-181614?style=flat-square&logo=windows)
 ![Rust](https://img.shields.io/badge/Rust-2024%20Edition-ef4d1c?style=flat-square&logo=rust)
+![Release](https://img.shields.io/badge/release-v0.1.1-ef4d1c?style=flat-square)
 ![Binary Size](https://img.shields.io/badge/binary-~1.0%20MB-2a2724?style=flat-square)
 ![Node Deps](https://img.shields.io/badge/node__modules-0%20KB-22c55e?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-5d564d?style=flat-square)
 
 </div>
+
+---
+
+## Releases & Downloads
+
+Grab the standalone Windows executable alongside full source archives directly from [**GitHub Releases (`v0.1.1`)**](https://github.com/expgg/curfew/releases/latest):
+
+| Artifact | Description | Direct Link |
+| :--- | :--- | :--- |
+| **`curfew.exe`** | Standalone Windows x64 binary (`~1.0 MB`, WebView2 + zero deps) | [**Download `curfew.exe`**](https://github.com/expgg/curfew/releases/latest/download/curfew.exe) |
+| **Source Code (`.zip`)** | Full Rust & frontend UI source archive | [**Download `v0.1.1.zip`**](https://github.com/expgg/curfew/archive/refs/tags/v0.1.1.zip) |
+| **Source Code (`.tar.gz`)** | Full Rust & frontend UI tarball | [**Download `v0.1.1.tar.gz`**](https://github.com/expgg/curfew/archive/refs/tags/v0.1.1.tar.gz) |
+
+* **SHA-256 (`curfew.exe` v0.1.1):** `D7A575BA058955C9A02E5B24868010388C888001F50F4F18A85C22DDB6D998D0`
+* **All Releases:** [github.com/expgg/curfew/releases](https://github.com/expgg/curfew/releases)
 
 ---
 
@@ -101,7 +117,7 @@ curfew/
 ## Getting Started
 
 ### Option 1 — Download Release Binary
-Download `curfew.exe` from the [**Releases**](https://github.com/expgg/curfew/releases) page and run it directly. Requires **Windows 10 / 11 (x64)** with Microsoft Edge WebView2 Runtime (pre-installed on modern Windows).
+Download [`curfew.exe`](https://github.com/expgg/curfew/releases/latest/download/curfew.exe) from the [**Releases**](https://github.com/expgg/curfew/releases/latest) section above and run it directly. Requires **Windows 10 / 11 (x64)** with Microsoft Edge WebView2 Runtime (pre-installed on modern Windows).
 
 ### Option 2 — Build from Source
 Requires the Rust MSVC toolchain (`x86_64-pc-windows-msvc`) and Visual Studio C++ Build Tools:
