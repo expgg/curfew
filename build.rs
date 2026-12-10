@@ -125,7 +125,7 @@ fn render_dib_frame(size: usize) -> Vec<u8> {
     }
 
     // AND mask row stride is padded to 4 bytes
-    let and_row_bytes = ((size + 31) / 32) * 4;
+    let and_row_bytes = size.div_ceil(32) * 4;
     let and_mask_size = and_row_bytes * size;
 
     let mut frame = Vec::with_capacity(40 + pixels.len() + and_mask_size);

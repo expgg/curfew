@@ -231,6 +231,27 @@
     if (sound.enabled) sound.playKey(820);
   });
 
+  const btnPin = document.getElementById('btnPin');
+  let isPinned = false;
+
+  function applyPin(pinned, notifyNative = true) {
+    isPinned = Boolean(pinned);
+    btnPin.classList.toggle('is-pinned', isPinned);
+    btnPin.setAttribute('aria-pressed', String(isPinned));
+    btnPin.title = isPinned ? 'Pinned on Top (Click to Unpin)' : 'Always on Top (Pin)';
+    if (notifyNative) {
+      bridge.send('set_always_on_top', { pinned: isPinned });
+    }
+    try {
+      localStorage.setItem('curfew_pinned', isPinned ? '1' : '0');
+    } catch (_) {}
+  }
+
+  btnPin.addEventListener('click', () => {
+    sound.playKey(isPinned ? 560 : 780);
+    applyPin(!isPinned, true);
+  });
+
   document.getElementById('btnMinimize').addEventListener('click', () => {
     sound.playKey(500);
     bridge.send('minimize');
@@ -257,11 +278,14 @@
 
   window.Curfew.syncFromNative = (payload) => timer.syncFromNative(payload);
 
-  // Restore saved finish & trigger mechanical wake-up roll (00:00:00 -> 00:30:00)
+  // Restore saved finish & pin state, then trigger mechanical wake-up roll (00:00:00 -> 00:30:00)
   try {
     const saved = localStorage.getItem('curfew_theme');
     if (saved === 'obsidian' || saved === 'putty' || saved === 'olive') {
       applyTheme(saved);
+    }
+    if (localStorage.getItem('curfew_pinned') === '1') {
+      applyPin(true, true);
     }
   } catch (_) {}
 

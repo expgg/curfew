@@ -10,6 +10,7 @@ pub enum IpcCommand {
     Minimize,
     Close,
     DragWindow,
+    SetAlwaysOnTop { pinned: bool },
 }
 
 #[derive(Debug, Clone)]

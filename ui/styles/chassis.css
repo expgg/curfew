@@ -39,7 +39,24 @@ html.is-native body {
 }
 
 html.is-native body {
-  padding: 18px;
+  padding: 0;
+  display: block;
+}
+
+html.is-native .chassis {
+  width: 100%;
+  height: 100%;
+  justify-content: space-between;
+  box-shadow:
+    inset 0 1px 0 var(--chassis-specular),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.3);
+}
+
+html.is-native .chassis[data-state="armed"],
+html.is-native .chassis[data-state="critical"] {
+  box-shadow:
+    inset 0 1px 0 var(--chassis-specular),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.3);
 }
 
 /* ==========================================================================
@@ -186,6 +203,21 @@ html.is-native body {
 
 .win-btn:active {
   transform: translateY(1px);
+}
+
+.win-btn--pin svg {
+  transition: transform 160ms ease;
+}
+
+.win-btn--pin.is-pinned {
+  background: rgba(240, 78, 28, 0.2);
+  border-color: var(--accent);
+  color: var(--accent-bright);
+  box-shadow: 0 0 8px rgba(240, 78, 28, 0.32);
+}
+
+.win-btn--pin.is-pinned svg {
+  transform: rotate(-45deg);
 }
 
 .win-btn--close:hover {

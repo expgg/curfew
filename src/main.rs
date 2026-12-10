@@ -24,8 +24,8 @@ use timer::TimerController;
 use tray::TrayHandle;
 
 const WINDOW_TITLE: &str = "CURFEW // S-01";
-const WINDOW_WIDTH: f64 = 604.0;
-const WINDOW_HEIGHT: f64 = 408.0;
+const WINDOW_WIDTH: f64 = 560.0;
+const WINDOW_HEIGHT: f64 = 380.0;
 
 fn webview_data_dir() -> PathBuf {
     let base = std::env::var_os("LOCALAPPDATA")
@@ -201,6 +201,9 @@ fn main() -> wry::Result<()> {
                             }
                             IpcCommand::DragWindow => {
                                 let _ = window.drag_window();
+                            }
+                            IpcCommand::SetAlwaysOnTop { pinned } => {
+                                window.set_always_on_top(pinned);
                             }
                         }
                     }
